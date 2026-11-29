@@ -9,6 +9,12 @@
   programs.firefox = {
     enable = true;
     policies = {
+      # DNSOverHTTPS = {
+      #   Enabled = true;
+      #   ProviderURL = "https://localhost/dns-query";
+      #   Locked = true;
+      #   Fallback = false;
+      # };
       AppAutoUpdate = false;
       BackgroundAppUpdate = false;
       OfferToSaveLogIns = false;
@@ -87,9 +93,9 @@
 
           # LeechBlock NG
           # "leechblockng@proginosko.com" = {
-          #   install_url       = moz "leechblock-ng";
+          #   install_url = moz "leechblock-ng";
           #   installation_mode = "force_installed";
-          #   updates_disabled  = true;
+          #   updates_disabled = true;
           # };
 
           # Readeck
@@ -119,11 +125,45 @@
           #   installation_mode = "force_installed";
           #   updates_disabled  = true;
           # };
+
+          "{reddit-nsfw-blocker@thunderbolt}" = {
+            install_url = moz "reddit-nsfw-subreddit-blocker";
+            installation_mode = "force_installed";
+            updates_disabled = true;
+          };
         };
 
       "3rdparty".Extensions = {
-        "leechblockng@proginosko.com" = {
-        };
+        # "leechblockng@proginosko.com" = {
+        #   numSets = "1";
+        #
+        #   setName1 = "Reddit whitelist";
+        #   times1 = "0000-2400";
+        #   days1 = [
+        #     true
+        #     true
+        #     true
+        #     true
+        #     true
+        #     true
+        #     true
+        #   ];
+        #   sites1 = "+reddit.com/r/linux +reddit.com/r/homelab +reddit.com/r/neovim +reddit.com/r/nixos reddit.com";
+        #
+        #   # lock yourself out during block times
+        #   prevOpts1 = true;
+        #   prevGenOpts1 = true;
+        #   prevAddons1 = true;
+        #   prevSupport1 = true;
+        #   prevProfiles1 = true;
+        #   prevDebugging1 = true;
+        #   prevOverride1 = true;
+        #   allowOverride1 = false;
+        #
+        #   matchSubdomains = true;
+        #
+        #   apt = "0000-2400";
+        # };
 
         "{ef87d84c-2127-493f-b952-5b4e744245bc}" = {
           "consentOfflineDataCollection" = true;
@@ -219,7 +259,7 @@
       };
       search = {
         force = true;
-        default = "brave";
+        default = "kagi";
         privateDefault = "brave";
         engines = {
           nix-packages = {
@@ -241,6 +281,36 @@
             ];
             icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
             definedAliases = [ "@np" ];
+          };
+
+          kagi = {
+            name = "Kagi";
+            urls = [
+              {
+                template = "https://kagi.com/search";
+                params = [
+                  {
+                    name = "q";
+                    value = "{searchTerms}";
+                  }
+                ];
+              }
+              {
+                template = "https://kagi.com/api/autosuggest";
+                params = [
+                  {
+                    name = "q";
+                    value = "{searchTerms}";
+                  }
+                ];
+                type = "application/x-suggestions+json";
+              }
+            ];
+            icon = "https://kagi.com/favicon.ico";
+            definedAliases = [
+              "@kagi"
+              "k"
+            ];
           };
 
           brave = {

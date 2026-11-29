@@ -4,7 +4,7 @@
     ./gaming.nix
     ./fonts.nix
     ./printing.nix
-    ./hosts.nix
+    ./blocky.nix
     ./docker.nix
     ./drawing.nix
     ./wireshark.nix

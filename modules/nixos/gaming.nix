@@ -8,6 +8,9 @@
 
   environment.systemPackages = with pkgs; [
     # limo
-    unityhub # for graphics programming
+    (pkgs.writeShellScriptBin "unityhub-scaled" ''
+      export GDK_SCALE=2
+      exec ${unityhub}/bin/unityhub "$@"
+    '')
   ];
 }

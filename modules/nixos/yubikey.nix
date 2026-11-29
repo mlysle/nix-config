@@ -38,4 +38,24 @@
     libnotify = true;
   };
 
+  # sudo authentication
+
+  security.pam.services = {
+    # login.u2fAuth = true;
+    sudo.u2fAuth = true;
+    su.u2fAuth = true;
+    # disable password
+    sudo.unixAuth = false;
+  };
+
+  security.pam.u2f = {
+    settings = {
+      authfile = "${./u2f_keys}";
+      origin = "pam://delirion";
+      appid = "pam://delirion";
+      pinverification = 1;
+      userpresence = 1;
+    };
+    control = "sufficient";
+  };
 }
