@@ -36,6 +36,7 @@
     typst
     python3
     claude-code
+    cloudflared
   ];
 
   # Enable SafeEyes
