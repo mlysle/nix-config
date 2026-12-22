@@ -113,6 +113,7 @@
     mesa
     libdrm
     sdl3
+    sdl2-compat
     pkgsi686Linux.sdl3
     pkgsi686Linux.mesa
     pkgsi686Linux.pipewire
