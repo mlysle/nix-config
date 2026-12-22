@@ -13,4 +13,18 @@
       exec ${unityhub}/bin/unityhub "$@"
     '')
   ];
+
+  hardware.bluetooth = {
+    enable = true;
+    settings = {
+      General = {
+        Privacy = "device";
+        JustWorksRepairing = "always";
+        Class = "0x000100";
+        FastConnectable = true;
+      };
+    };
+  };
+
+  hardware.xpadneo.enable = true;
 }
