@@ -20,6 +20,8 @@
     EDITOR = "nvim";
     SUDO_EDITOR = "nvim";
     TERMINAL = "kitty";
+    # Allow unfree packages in ad-hoc nix commands
+    NIXPKGS_ALLOW_UNFREE = "1";
   };
 
   home.packages = with pkgs; [
