@@ -35,6 +35,7 @@
     dotnet-sdk_10
     typst
     python3
+    claude-code
   ];
 
   # Enable SafeEyes
