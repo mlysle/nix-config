@@ -57,8 +57,19 @@
       "x-scheme-handler/about" = [ "firefox.desktop" ];
       "x-scheme-handler/unknown" = [ "firefox.desktop" ];
       "application/pdf" = [ "sioyek.desktop" ];
+      "x-scheme-handler/mailto" = [ "thunderbird.desktop" ];
+      "message/rfc822" = [ "thunderbird.desktop" ];
+      # handlers apps registered themselves (kept so `force` below doesn't drop them)
+      "x-scheme-handler/claude-cli" = [ "claude-code-url-handler.desktop" ];
+      "x-scheme-handler/ror2mm" = [ "amethystmodmanager-ror2mm.desktop" ];
+      "x-scheme-handler/gale" = [ "amethystmodmanager-gale.desktop" ];
+      "x-scheme-handler/wabbajack" = [ "amethystmodmanager-wabbajack.desktop" ];
+      "x-scheme-handler/modl" = [ "amethystmodmanager-modl.desktop" ];
+      "x-scheme-handler/nxm" = [ "amethystmodmanager-nxm.desktop" ];
     };
   };
+  # apps rewrite this file via xdg-mime, replacing HM's symlink; overwrite it on switch
+  xdg.configFile."mimeapps.list".force = true;
 
   xdg.userDirs = {
     enable = true;
