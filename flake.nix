@@ -43,6 +43,11 @@
       url = "github:arne314/typstar/dev";
       flake = false;
     };
+
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -56,6 +61,7 @@
       nvf,
       agenix,
       compose2nix,
+      nixos-hardware,
       ...
     }@inputs:
     {
@@ -93,6 +99,7 @@
               home-manager.extraSpecialArgs = { inherit inputs; };
               home-manager.users.max = import ./home;
             }
+            nixos-hardware.nixosModules.lenovo-thinkpad-e14-amd
           ];
         };
       };
