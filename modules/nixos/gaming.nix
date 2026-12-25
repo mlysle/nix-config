@@ -8,6 +8,7 @@
 
   environment.systemPackages = with pkgs; [
     # limo
+    amethyst-mod-manager
     (pkgs.writeShellScriptBin "unityhub-scaled" ''
       export GDK_SCALE=2
       exec ${unityhub}/bin/unityhub "$@"
