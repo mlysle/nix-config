@@ -2,7 +2,7 @@
 
 {
   imports = [
-    inputs.nvf.homeManagerModules.default
+    inputs.nvf.homeModules.default
     inputs.agenix.homeManagerModules.default
     ./keymaps.nix
   ];
