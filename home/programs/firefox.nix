@@ -91,13 +91,6 @@
             updates_disabled = true;
           };
 
-          # LeechBlock NG
-          # "leechblockng@proginosko.com" = {
-          #   install_url = moz "leechblock-ng";
-          #   installation_mode = "force_installed";
-          #   updates_disabled = true;
-          # };
-
           # Readeck
           "readeck@readeck.com" = {
             install_url = moz "readeck";
@@ -134,37 +127,6 @@
         };
 
       "3rdparty".Extensions = {
-        # "leechblockng@proginosko.com" = {
-        #   numSets = "1";
-        #
-        #   setName1 = "Reddit whitelist";
-        #   times1 = "0000-2400";
-        #   days1 = [
-        #     true
-        #     true
-        #     true
-        #     true
-        #     true
-        #     true
-        #     true
-        #   ];
-        #   sites1 = "+reddit.com/r/linux +reddit.com/r/homelab +reddit.com/r/neovim +reddit.com/r/nixos reddit.com";
-        #
-        #   # lock yourself out during block times
-        #   prevOpts1 = true;
-        #   prevGenOpts1 = true;
-        #   prevAddons1 = true;
-        #   prevSupport1 = true;
-        #   prevProfiles1 = true;
-        #   prevDebugging1 = true;
-        #   prevOverride1 = true;
-        #   allowOverride1 = false;
-        #
-        #   matchSubdomains = true;
-        #
-        #   apt = "0000-2400";
-        # };
-
         "{ef87d84c-2127-493f-b952-5b4e744245bc}" = {
           "consentOfflineDataCollection" = true;
         };
