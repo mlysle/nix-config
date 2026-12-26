@@ -16,7 +16,9 @@
         dns = 53;
         https = 443;
       };
-      conditional.mapping."uwyo.edu" = "10.35.60.8";
+      # UW split DNS: internal resolver only answers on campus; blocky races
+      # these in parallel, so off campus Cloudflare answers instead.
+      conditional.mapping."uwyo.edu" = "10.35.60.8,https://one.one.one.one/dns-query";
       upstreams.groups.default = [
         "https://one.one.one.one/dns-query" # Using Cloudflare's DNS over HTTPS server for resolving queries.
       ];
