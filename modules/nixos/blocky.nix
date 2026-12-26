@@ -39,9 +39,6 @@
           news = [ "https://raw.githubusercontent.com/mlysle/news-blocklist/refs/heads/main/news.txt" ];
           bad_stuff = [
             "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/gambling-porn/hosts"
-            ''
-              reddit.com
-            ''
           ];
         };
         #Configure what block categories are used
