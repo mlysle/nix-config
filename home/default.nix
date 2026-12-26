@@ -37,6 +37,7 @@
     python3
     claude-code
     cloudflared
+    zapzap # WhatsApp (web wrapper; no official Linux client)
   ];
 
   # Enable SafeEyes
