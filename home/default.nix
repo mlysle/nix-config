@@ -97,10 +97,23 @@
 
   programs.ssh = {
     enable = true;
+    # HM's old defaults just restate OpenSSH's built-in ones
+    enableDefaultConfig = false;
     settings = {
+      # Via Cloudflare Access; works from anywhere without WireGuard
       "ssh.lysle.org" = {
         User = "mlysle";
         ProxyCommand = "cloudflared access ssh --hostname %h";
+        identityFile = "~/.ssh/ssh_auth_key.pub";
+        IdentitiesOnly = "yes";
+      };
+
+      # Direct to jera's LAN address (DHCP reservation on the router).
+      # LAN-only for now; reachable from anywhere once the WireGuard
+      # split tunnel routes 192.168.1.65 through it.
+      "jera" = {
+        HostName = "192.168.1.65";
+        User = "mlysle";
         identityFile = "~/.ssh/ssh_auth_key.pub";
         IdentitiesOnly = "yes";
       };
