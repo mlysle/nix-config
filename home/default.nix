@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -116,6 +117,26 @@
         User = "mlysle";
         identityFile = "~/.ssh/ssh_auth_key.pub";
         IdentitiesOnly = "yes";
+      };
+
+      # Proxmox host (static IP, outside the DHCP pool). Root login with
+      # the YubiKey key. LAN-only unless the WireGuard tunnel routes it.
+      "pve" = {
+        HostName = "192.168.1.160";
+        User = "root";
+        identityFile = "~/.ssh/ssh_auth_key.pub";
+        IdentitiesOnly = "yes";
+      };
+
+      # Reuse one connection per host: later ssh/scp/sshfs start instantly
+      # without re-authenticating. Listed last so host blocks win.
+      "*" = lib.hm.dag.entryAfter [ "ssh.lysle.org" "jera" "pve" ] {
+        ControlMaster = "auto";
+        ControlPath = "~/.ssh/cm-%C";
+        ControlPersist = "10m";
+        # Notice dead connections (sleep, Wi-Fi change) in ~45s instead of hanging
+        ServerAliveInterval = 15;
+        ServerAliveCountMax = 3;
       };
     };
   };
