@@ -17,5 +17,6 @@
     ../common.nix
     ../../machines/thinkpad-e14/hardware-configuration.nix
     ../../modules/nixos
+    ../../modules/nixos/warp.nix
   ];
 }
