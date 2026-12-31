@@ -174,35 +174,16 @@
 
       vim.autocomplete.blink-cmp = {
         enable = true;
+        # nvf's defaults: <Tab>/<S-Tab> = next/previous item, else jump
+        # snippet fields, else (Tab) open the menu, else a normal tab.
         mappings = {
           confirm = "<C-y>";
-          # next = "<C-n>";
-          # previous = "<C-p>";
           scrollDocsDown = "<C-j>";
           scrollDocsUp = "<C-k>";
-
         };
 
         setupOpts = {
           # I turned off snippets
-          keymap = {
-            "<Tab>" = [
-              "snippet_forward"
-              "fallback"
-            ];
-            "<S-Tab>" = [
-              "snippet_backward"
-              "fallback"
-            ];
-            "<C-n>" = [
-              "select_next"
-              "fallback"
-            ];
-            "<C-p>" = [
-              "select_prev"
-              "fallback"
-            ];
-          };
           keymap.preset = "super-tab";
           completion.trigger.show_in_snippet = false;
           snippets = {
