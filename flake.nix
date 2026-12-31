@@ -49,6 +49,11 @@
       flake = false;
     };
 
+    nvim-eslint = {
+      url = "github:esmuellert/nvim-eslint";
+      flake = false;
+    };
+
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";

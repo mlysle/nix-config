@@ -5,6 +5,7 @@
     inputs.nvf.homeModules.default
     inputs.agenix.homeManagerModules.default
     ./keymaps.nix
+    ./web.nix
   ];
 
   programs.nvf = {

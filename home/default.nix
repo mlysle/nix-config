@@ -36,6 +36,7 @@
     dotnet-sdk_10
     typst
     python3
+    nodejs # devshells put their own node first on PATH
     claude-code
     cloudflared
   ];

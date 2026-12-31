@@ -262,6 +262,22 @@
         "type": "github"
       }
     },
+    "nvim-eslint": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1771713420,
+        "narHash": "sha256-e6uUyMKlY8o+xqcvISpT+TRX6MqOtCK4ShMs4qY1XFY=",
+        "owner": "esmuellert",
+        "repo": "nvim-eslint",
+        "rev": "3c893af4152a417742e6ce96d9468b3f26359006",
+        "type": "github"
+      },
+      "original": {
+        "owner": "esmuellert",
+        "repo": "nvim-eslint",
+        "type": "github"
+      }
+    },
     "onchg": {
       "inputs": {
         "nix-pre-commit": "nix-pre-commit",
@@ -318,6 +334,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
         "nvf": "nvf",
+        "nvim-eslint": "nvim-eslint",
         "plasma-manager": "plasma-manager",
         "typstar": "typstar"
       }
