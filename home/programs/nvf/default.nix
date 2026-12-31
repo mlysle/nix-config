@@ -55,6 +55,7 @@
         smartindent = true;
         tabstop = 2;
         shiftwidth = 2;
+        winborder = "rounded"; # border on all floating windows (K hover, diagnostics, …)
       };
       vim.theme = {
         enable = true;
