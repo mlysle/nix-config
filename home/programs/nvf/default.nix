@@ -235,8 +235,10 @@
         config = {
           signs = true;
           underline = true;
-          virtual_text = true;
-          virtual_lines = true;
+          virtual_text = true; # message at the end of the line
+          # virtual_lines would repeat every message on the lines below.
+          # Full text of a long message: <C-w>d (or <Space>le).
+          virtual_lines = false;
         };
       };
 
