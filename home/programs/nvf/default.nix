@@ -134,6 +134,14 @@
       };
 
       vim.extraPlugins = with pkgs.vimPlugins; {
+        # Reopen files where you left off.
+        "lastplace.nvim" = {
+          package = pkgs.vimUtils.buildVimPlugin {
+            name = "lastplace.nvim";
+            src = inputs.lastplace-nvim;
+          };
+          setup = "require('lastplace').setup({})";
+        };
         typstar = {
           package = (
             pkgs.vimUtils.buildVimPlugin {

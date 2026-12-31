@@ -44,6 +44,11 @@
       flake = false;
     };
 
+    lastplace-nvim = {
+      url = "github:nxhung2304/lastplace.nvim";
+      flake = false;
+    };
+
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
